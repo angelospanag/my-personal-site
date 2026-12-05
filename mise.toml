@@ -1,5 +1,5 @@
 [tools]
-hugo = "0.170.1"
+hugo = "0.171.1"
 go = "1.27.4"
 
 [tasks.dev]
