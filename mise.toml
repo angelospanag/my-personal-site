@@ -1,6 +1,6 @@
 [tools]
-hugo = "0.171.1"
-go = "1.27.4"
+hugo = "0.172.0"
+go = "1.27.5"
 
 [tasks.dev]
 description = "Start the Hugo development server"
