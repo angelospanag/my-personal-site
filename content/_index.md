@@ -11,12 +11,12 @@ I work mainly with Go and Python on the backend, and React/TypeScript on the fro
 
 **What are you building?**
 
-- **[Diktyon](https://github.com/angelospanag/diktyon)** — a UK corporate intelligence tool for exploring company officers and PSCs as an interactive graph. Go/Huma/Redis + Next.js
+- **[Diktyon](https://github.com/angelospanag/diktyon)** — a UK corporate intelligence tool for exploring company officers and PSCs as an interactive graph. Go/Huma/Redis + Next.js/Bun 1.5
 - **[Panoptes](https://github.com/angelospanag/panoptes)** — a privacy art piece showing you exactly what your browser reveals about you
 - **[Goggles](https://github.com/angelospanag/goggles)** — a native, cross-platform GOG.com client built from scratch, including its own download and manifest engine. Go + [mygo](https://mygo.run)
 - **[desktop-ui-comparison](https://github.com/angelospanag/desktop-ui-comparison)** — the same small weather app built in Rust + GPUI and C# + Avalonia, with benchmarks comparing them
 - **[my-personal-site](https://github.com/angelospanag/my-personal-site)** — the source for this very site, built with [Hugo](https://gohugo.io/) and the [Congo](https://github.com/jpanther/congo) theme
-- **[Riffle](https://github.com/angelospanag/riffle)** — a self-hosted RSS aggregator. Go/Huma/PostgreSQL + Next.js
+- **[Riffle](https://github.com/angelospanag/riffle)** — a self-hosted RSS aggregator. Go/Huma/PostgreSQL + Next.js/Bun 1.5
 - **[Mind the Gap](https://chromewebstore.google.com/detail/mind-the-gap/bgobdjpalakpclmeioalmgpncggedehl)** — a browser extension for real-time London transport disruption alerts
 - **[Cookie Auto-Clear](https://github.com/angelospanag/cookie-auto-clear)** — a Safari extension that deletes a site's cookies once you close its last tab, unless you've whitelisted it
 - **[dotfiles](https://github.com/angelospanag/dotfiles)** — my personal shell configuration
