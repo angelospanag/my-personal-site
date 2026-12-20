@@ -20,6 +20,23 @@ I work mainly with Go and Python on the backend, and React/TypeScript on the fro
 - **[Cookie Auto-Clear](https://github.com/angelospanag/cookie-auto-clear)** — a Safari extension that deletes a site's cookies once you close its last tab, unless you've whitelisted it
 - **[dotfiles](https://github.com/angelospanag/dotfiles)** — my personal shell configuration
 
+**Go experiments**
+
+- **[companies-house-neo4j-go](https://github.com/angelospanag/companies-house-neo4j-go)** — UK company ownership graphs in Neo4j, following corporate officers and PSCs recursively
+- **[image-mosaic-generator](https://github.com/angelospanag/image-mosaic-generator)** — photo mosaics built from smaller images, in parallel on every CPU core
+- **[go-kafka-websockets](https://github.com/angelospanag/go-kafka-websockets)** — a Kafka → WebSocket → UI pipeline
+- **[go-gin-cognito-jwt-verification](https://github.com/angelospanag/go-gin-cognito-jwt-verification)** — Amazon Cognito JWT verification with Gin
+- **[throttle-api-using-kafka-poc](https://github.com/angelospanag/throttle-api-using-kafka-poc)** — throttling an API endpoint using Kafka
+
+**Python experiments**
+
+- **[fastapi-uv-starter](https://github.com/angelospanag/fastapi-uv-starter)** — a FastAPI + uv starter template
+- **[fastapi-htmx-tailwind](https://github.com/angelospanag/fastapi-htmx-tailwind)** — a tabbed UI with FastAPI + HTMX
+- **[fastapi-podman](https://github.com/angelospanag/fastapi-podman)** — FastAPI running in Podman, with Poetry
+- **[document-ai](https://github.com/angelospanag/document-ai)** — PDF/DOCX summarisation and Q&A via a local LLM (Ollama)
+- **[fastapi-kafka-websockets](https://github.com/angelospanag/fastapi-kafka-websockets)** — a Kafka → WebSocket → UI pipeline
+- **[python-fastapi-cognito-jwt-verification](https://github.com/angelospanag/python-fastapi-cognito-jwt-verification)** — Amazon Cognito JWT verification with FastAPI
+
 **Other interests?**
 
 I enjoy listening to heavy metal, playing electric guitar, reading science-fiction and fantasy, PC gaming (especially RPGs), and staying active through running and exercise.
