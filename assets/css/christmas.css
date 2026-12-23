@@ -75,6 +75,50 @@
   opacity: 0.75;
 }
 
+.xmas-avatar {
+  position: relative;
+}
+
+.xmas-avatar > svg {
+  position: absolute;
+  top: -2.1rem;
+  right: -1.1rem;
+  width: 6.5rem;
+  transform: rotate(20deg);
+  pointer-events: none;
+}
+
+/* Clips the sleigh so it never causes sideways scrolling. */
+.xmas-sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.xmas-sleigh {
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  color: #334155;
+  font-size: 1.5rem;
+  font-weight: 700;
+  animation: xmas-fly 11s linear both;
+}
+
+.dark .xmas-sleigh {
+  color: #f1f5f9;
+}
+
+.xmas-sleigh > svg {
+  width: 17rem;
+}
+
 .xmas-toggle {
   position: fixed;
   left: 1rem;
@@ -99,6 +143,12 @@
   to { opacity: 0.95; }
 }
 
+@keyframes xmas-fly {
+  from { transform: translate(-100%, 1rem); }
+  50% { transform: translate(calc(50vw - 50%), 0); }
+  to { transform: translate(100vw, -0.5rem); }
+}
+
 @keyframes xmas-swing {
   30% { transform: rotate(12deg); }
   65% { transform: rotate(-8deg); }
@@ -111,5 +161,5 @@
 }
 
 @media print {
-  .xmas-snow, .xmas-lights, .xmas-toggle { display: none; }
+  .xmas-snow, .xmas-lights, .xmas-toggle, .xmas-sky, .xmas-avatar > svg { display: none; }
 }

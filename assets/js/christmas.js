@@ -1,4 +1,4 @@
-// Snow and playable fairy lights, shown from 1 December to 6 January.
+// Snow, a snowman, a Santa hat and playable fairy lights, shown from 1 December to 6 January.
 // Add ?christmas to any URL to preview them out of season.
 (() => {
   const now = new Date();
@@ -90,6 +90,7 @@
     timers.push(setTimeout(() => {
       bulbs.forEach((_, index) => light(index, 1500));
       snow.burst();
+      flySleigh();
       songPlaying = false;
     }, end * 1000));
   }
@@ -130,6 +131,64 @@
     return lights;
   }
 
+  // ---- Santa hat on the homepage avatar ----------------------------------
+
+  const HAT = `<svg viewBox="0 0 104 80" aria-hidden="true">
+    <path fill="#dc2626" d="M12 62Q18 14 58 6Q88 8 94 46Q80 28 68 30Q80 44 82 62Z"/>
+    <path fill="none" stroke="#991b1b" stroke-width="2" stroke-linecap="round" d="M68 30Q60 30 54 36"/>
+    <rect fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" x="4" y="55" width="86" height="17" rx="8.5"/>
+    <circle fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" cx="94" cy="48" r="9"/>
+  </svg>`;
+
+  // Wraps the avatar so the hat can be positioned against it; returns an undo.
+  function addHat() {
+    const avatar = document.querySelector("#main-content section > picture:has(> img.rounded-full)");
+    if (!avatar) return () => {};
+    const wrapper = document.createElement("div");
+    wrapper.className = "xmas-avatar";
+    avatar.replaceWith(wrapper);
+    wrapper.append(avatar);
+    wrapper.insertAdjacentHTML("beforeend", HAT);
+    return () => wrapper.replaceWith(avatar);
+  }
+
+  // ---- Sleigh, the song's finale -----------------------------------------
+
+  const reindeer = (x, y, nose = "") => `<g transform="translate(${x} ${y})">
+    <path stroke-width="9" d="M12 26Q24 23 35 25"/>
+    <path stroke-width="5" d="M37 23L44 13L50 15"/>
+    <path stroke-width="3" d="M8 23L4 19"/>
+    <path stroke-width="2.5" d="M36 28L45 33L43 41M33 29L39 37L35 43M13 28L7 36L0 37M16 29L12 38L5 42"/>
+    <path stroke-width="1.6" d="M43 11L40 2M42 7L36 4M45 10L48 2M46 7L52 4"/>
+    ${nose}</g>`;
+  const SLEIGH = `<svg viewBox="-2 -8 226 62" aria-hidden="true"
+      fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="currentColor" stroke="none">
+      <path d="M4 20Q3 42 20 42H52Q65 42 67 24Q60 32 50 31H30Q23 30 20 16Q10 10 4 20Z"/>
+      <circle cx="27" cy="20" r="9"/>
+      <circle cx="44" cy="24" r="10"/>
+      <circle cx="46" cy="9" r="6"/>
+      <path d="M40 7Q40-4 31-4Q46-9 52 6Z"/>
+      <circle cx="31" cy="-3" r="2.5"/>
+    </g>
+    <path stroke-width="2.5" d="M4 50H62Q73 50 73 40M20 42V50M48 42V50"/>
+    <path stroke-width="1.2" d="M52 23L124 22L194 18"/>
+    ${reindeer(88, 2)}
+    ${reindeer(158, -2, '<circle cx="53" cy="15" r="3" fill="#ef4444" stroke="none"/>')}
+  </svg>`;
+
+  let sky;
+
+  function flySleigh() {
+    if (reducedMotion.matches) return;
+    sky?.remove();
+    sky = document.createElement("div");
+    sky.className = "xmas-sky print:hidden";
+    sky.innerHTML = `<div class="xmas-sleigh"><span>Merry Christmas</span>${SLEIGH}</div>`;
+    document.body.append(sky);
+    timers.push(setTimeout(() => sky.remove(), 11000)); // matches xmas-fly in the CSS
+  }
+
   // ---- Snow --------------------------------------------------------------
 
   const snow = (() => {
@@ -146,6 +205,7 @@
     let depth = [];
     let frame = 0;
     let last = 0;
+    let age = 0; // seconds of visible snowfall, which the snowman grows with
 
     const spawn = (y = -10) => ({
       x: Math.random() * width,
@@ -177,13 +237,69 @@
       }
     }
 
+    // Stands just right of the toggle, growing to full size over three minutes.
+    function drawSnowman(dark) {
+      const growth = Math.min(1, age / 180);
+      const scale = (0.4 + 0.6 * growth) * (width < 640 ? 0.7 : 1);
+      const x = 96;
+      const ball = (cx, cy, r) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      ctx.save();
+      ctx.translate(x, height - (depth[Math.round(x / COLUMN)] || 0) + 4);
+      ctx.scale(scale, scale);
+      ctx.lineCap = "round";
+
+      ctx.strokeStyle = dark ? "#a16207" : "#78350f";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-14, -54); ctx.lineTo(-32, -66); ctx.moveTo(-26, -62); ctx.lineTo(-28, -70);
+      ctx.moveTo(14, -54); ctx.lineTo(32, -64); ctx.moveTo(26, -61); ctx.lineTo(33, -57);
+      ctx.stroke();
+
+      for (const [cy, r] of [[-20, 23], [-52, 17], [-78, 12.5]]) {
+        ctx.fillStyle = dark ? "#cbd5e1" : "#a9c1da";
+        ball(0, cy, r);
+        ctx.fillStyle = dark ? "#f8fafc" : "#eaf2fa";
+        ball(-1.5, cy - 1.5, r - 2);
+      }
+
+      ctx.fillStyle = "#1e293b";
+      ball(-4, -81, 1.7);
+      ball(5, -81, 1.7);
+      ball(0, -57, 1.8);
+      ball(0, -49, 1.8);
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.moveTo(0, -79.5); ctx.lineTo(13, -76); ctx.lineTo(0, -75);
+      ctx.fill();
+
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-11, -68); ctx.quadraticCurveTo(0, -62, 11, -68);
+      ctx.moveTo(7, -65); ctx.lineTo(10, -51);
+      ctx.stroke();
+
+      ctx.fillStyle = dark ? "#475569" : "#1e293b";
+      ctx.fillRect(-14, -91, 28, 3.5);
+      ctx.fillRect(-9, -106, 18, 16);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(-9, -95, 18, 3.5);
+      ctx.restore();
+    }
+
     function draw(time) {
       frame = requestAnimationFrame(draw);
       const dt = Math.min(0.05, (time - last) / 1000);
       last = time;
+      age += dt;
       ctx.clearRect(0, 0, width, height);
       // White flakes vanish on the light theme, so use a cool blue there.
       const dark = document.documentElement.classList.contains("dark");
+      drawSnowman(dark);
       ctx.fillStyle = dark ? "rgba(255,255,255,0.8)" : "rgba(125,165,205,0.7)";
 
       ctx.beginPath();
@@ -253,6 +369,7 @@
   // ---- On/off ------------------------------------------------------------
 
   let lights;
+  let removeHat;
 
   function setEnabled(enabled) {
     toggle.setAttribute("aria-pressed", String(enabled));
@@ -260,6 +377,7 @@
     if (enabled) {
       lights = buildLights();
       document.querySelector("body > header")?.after(lights);
+      removeHat = addHat();
       snow.start();
       return;
     }
@@ -270,6 +388,8 @@
     audio?.ctx.close();
     audio = undefined;
     lights?.remove();
+    removeHat?.();
+    sky?.remove();
     snow.stop();
   }
 
