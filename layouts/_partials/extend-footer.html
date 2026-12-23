@@ -1,0 +1,3 @@
+{{ with resources.Get "js/christmas.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}

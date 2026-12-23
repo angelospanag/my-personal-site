@@ -1,0 +1,115 @@
+/* Seasonal decorations, added to the page by assets/js/christmas.js. */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.xmas-lights {
+  margin: -0.5rem 0 1.5rem;
+  text-align: center;
+}
+
+.xmas-wire {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  border-top: 2px solid #3f6b4f;
+}
+
+.xmas-bulb {
+  width: 2rem;
+  height: 2.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transform-origin: top center;
+}
+
+.xmas-bulb::before {
+  content: "";
+  display: block;
+  width: 0.5rem;
+  height: 0.4rem;
+  margin: 0 auto;
+  background: #3f6b4f;
+}
+
+.xmas-bulb::after {
+  content: "";
+  display: block;
+  width: 0.9rem;
+  height: 1.3rem;
+  margin: 0 auto;
+  border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%;
+  background: var(--bulb);
+  opacity: 0.75;
+  box-shadow: 0 0 0.5rem var(--bulb);
+  animation: xmas-twinkle 3s ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+.xmas-bulb:hover::after,
+.xmas-bulb.is-lit::after {
+  animation: none;
+  opacity: 1;
+  box-shadow: 0 0 1.4rem 0.35rem var(--bulb);
+}
+
+.xmas-bulb.is-lit {
+  animation: xmas-swing 0.4s ease-out;
+}
+
+.xmas-bulb:focus-visible {
+  outline: 2px solid currentColor;
+  border-radius: 0.25rem;
+}
+
+.xmas-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.xmas-toggle {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(71 85 105 / 0.85);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.xmas-toggle[aria-pressed="false"] {
+  opacity: 0.55;
+}
+
+@keyframes xmas-twinkle {
+  from { opacity: 0.45; }
+  to { opacity: 0.95; }
+}
+
+@keyframes xmas-swing {
+  30% { transform: rotate(12deg); }
+  65% { transform: rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb,
+  .xmas-bulb.is-lit,
+  .xmas-bulb::after { animation: none; }
+}
+
+@media print {
+  .xmas-snow, .xmas-lights, .xmas-toggle { display: none; }
+}
