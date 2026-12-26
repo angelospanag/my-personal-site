@@ -14,7 +14,7 @@ I work mainly with Go and Python on the backend, and React/TypeScript on the fro
 - **[Goggles](https://github.com/angelospanag/goggles)** — a native GOG.com client for macOS, Windows and Linux, built from scratch, including its own download and manifest engine. Featured in the [MyGo showcase](https://mygo.run/showcase) and [ready to download](https://github.com/angelospanag/goggles/releases/latest). Go + [MyGo](https://mygo.run)
 - **[Diktyon](https://github.com/angelospanag/diktyon)** — a UK corporate intelligence tool for exploring company officers and PSCs as an interactive graph. Go/Huma/Redis + Next.js/Bun 1.5
 - **[Panoptes](https://github.com/angelospanag/panoptes)** — a privacy art piece showing you exactly what your browser reveals about you
-- **[my-personal-site](https://github.com/angelospanag/my-personal-site)** — the source for this very site, built with [Hugo](https://gohugo.io/) and the [Congo](https://github.com/jpanther/congo) theme
+- **[angelospanag.me](https://github.com/angelospanag/my-personal-site)** — the source for this very site, built with [Hugo](https://gohugo.io/) and the [Congo](https://github.com/jpanther/congo) theme
 - **[Riffle](https://github.com/angelospanag/riffle)** — a self-hosted RSS aggregator. Go/Huma/PostgreSQL + Next.js/Bun 1.5
 - **[Mind the Gap](https://chromewebstore.google.com/detail/mind-the-gap/bgobdjpalakpclmeioalmgpncggedehl)** — a browser extension for real-time London transport disruption alerts
 - **[Cookie Auto-Clear](https://github.com/angelospanag/cookie-auto-clear)** — a Safari extension that deletes a site's cookies once you close its last tab, unless you've whitelisted it
