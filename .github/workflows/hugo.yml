@@ -20,7 +20,7 @@ defaults:
     shell: bash
 
 env:
-  HUGO_VERSION: 0.173.1
+  HUGO_VERSION: 0.173.2
 
 jobs:
   build:
